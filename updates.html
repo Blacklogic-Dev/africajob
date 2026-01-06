@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AfricaCareer - Updates</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #33000a, #660016, #a0002f);
+   
+    }
+    .updates-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .update-card {
+      background: rgba(255,255,255,0.1);
+      padding: 15px 20px;
+      border-radius: 15px;
+      margin-bottom: 15px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.6s ease;
+    }
+    .update-card.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .update-card i {
+      margin-right: 10px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2 class="text-4xl font-bold mb-6"><i class="fas fa-bell"></i> AfricaCareer Updates</h2>
+  
+  <div class="updates-container" id="updatesContainer">
+    <!-- Notifications will appear here dynamically -->
+  </div>
+
+  <script>
+    const updates = [
+      "🎉 Civil Engineers succeeded in their application! <i class='fas fa-check-circle'></i>",
+      "🔧 20 Plumbers needed urgently! <i class='fas fa-tools'></i>",
+      "🏗️ Glencore needs 10 Engineers from BlackLogic! <i class='fas fa-hard-hat'></i>",
+      "🚀 Backend Developer positions filled successfully! <i class='fas fa-laptop-code'></i>",
+      "👩‍🍳 Chef positions now open in Hospitality & Food Science! <i class='fas fa-utensils'></i>",
+      "📦 15 Artisans ready for construction projects! <i class='fas fa-hammer'></i>",
+      "🌍 AI Engineers shortlisted for international tender! <i class='fas fa-robot'></i>",
+      "🛠️ Project Management team recruited for Glencore project! <i class='fas fa-project-diagram'></i>",
+      "🏢 BlackLogic partnered with 3 new construction companies! <i class='fas fa-handshake'></i>",
+      "📊 Data Analysts successfully onboarded for Software & IT projects! <i class='fas fa-chart-line'></i>",
+      "🏨 Hotel Manager positions open for immediate hire! <i class='fas fa-hotel'></i>",
+      "🔨 10 Boil Makers required for mining operations! <i class='fas fa-industry'></i>",
+      "🎓 Internship applications processed for BTech/BEng/BSc students! <i class='fas fa-user-graduate'></i>",
+      "💻 Machine Learning Engineers added to AI project team! <i class='fas fa-brain'></i>",
+      "👷 Construction workers hired for major urban projects! <i class='fas fa-hard-hat'></i>",
+      "📅 Closing date approaching for AI Engineer applications! <i class='fas fa-calendar-times'></i>",
+      "🛠️ Skilled plumbers & electricians available for projects! <i class='fas fa-wrench'></i>",
+      "📈 Companies notified about available Backend Developers! <i class='fas fa-bullseye'></i>",
+      "🏗️ Civil engineers ready for Glencore tender! <i class='fas fa-building'></i>",
+      "🎯 BlackLogic Technologies expands network of skilled professionals! <i class='fas fa-network-wired'></i>"
+    ];
+
+    const container = document.getElementById('updatesContainer');
+    let index = 0;
+
+    function showUpdate() {
+      if(index < updates.length) {
+        const div = document.createElement('div');
+        div.className = 'update-card';
+        div.innerHTML = updates[index];
+        container.prepend(div); // newest updates on top
+        setTimeout(() => div.classList.add('show'), 50); // trigger fade-in
+        index++;
+        setTimeout(showUpdate, 3000); // next update after 3 seconds
+      }
+    }
+
+    // Start showing updates
+    showUpdate();
+  </script>
+
+</body>
+</html>

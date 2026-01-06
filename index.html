@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AfricaCareer - BlackLogic Technologies</title>
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #33000a, #660016, #a0002f);
+}
+    .slide-up {
+      transform: translateY(50px);
+      opacity: 0;
+      transition: all 1s ease-out;
+    }
+
+    .slide-up.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Google button */
+    .google-btn {
+      background-color: #ffffff;
+      color: #444;
+      border-radius: 9999px;
+      padding: 12px 24px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-content: center;
+      width: 260px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .google-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+    }
+
+    /* Loading and verifying animation */
+    .loader {
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid #0072ff;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      animation: spin 1s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg);}
+      100% { transform: rotate(360deg);}
+    }
+
+    /* Grid text for description */
+    .grid-text span {
+      display: inline-block;
+      margin: 2px;
+    }
+  </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen text-white">
+
+  <!-- Logo -->
+  <img src="Africa.jpg" alt="BlackLogic Logo" class="w-72 h-72 rounded-3xl mb-8 shadow-lg slide-up" id="logo">
+
+  <!-- Description -->
+  <h1 class="text-4xl md:text-5xl font-bold text-center slide-up grid-text" id="description">
+    <!-- split each word into spans for grid effect -->
+    <span>Welcome</span> <span>Mzansi</span> <span>to</span> <span>the</span> <span>Career</span> <span>World</span> 
+  </h1>
+
+  <!-- Explore Button -->
+  <button class="mt-10 bg-gradient-to-r from-[#00ffff] to-[#0072ff] px-10 py-4 rounded-full font-semibold text-lg hover:scale-105 transition-transform duration-300 slide-up" id="exploreBtn">
+    Explore
+  </button>
+
+  <!-- Google Sign In -->
+  <div class="mt-8 slide-up flex flex-col items-center" id="googleBtnContainer" style="display:none;">
+    <div class="google-btn" id="googleBtn">
+      <img src="google.jpg" alt="Google" class="w-6 h-6">
+      <span id="btnText">Continue with Google</span>
+      <span id="loader" class="loader hidden"></span>
+    </div>
+  </div>
+
+  <script>
+    // Slide-up animation on load
+    window.addEventListener('load', () => {
+      document.getElementById('logo').classList.add('show');
+      setTimeout(() => {
+        document.getElementById('description').classList.add('show');
+      }, 500);
+      setTimeout(() => {
+        document.getElementById('exploreBtn').classList.add('show');
+      }, 1000);
+    });
+
+    // Explore button click → show Google sign-in
+    const exploreBtn = document.getElementById('exploreBtn');
+    const googleContainer = document.getElementById('googleBtnContainer');
+
+    exploreBtn.addEventListener('click', () => {
+      googleContainer.style.display = 'flex';
+      setTimeout(() => {
+        googleContainer.classList.add('show');
+      }, 100);
+    });
+
+    // Google button click → show loading → verifying → redirect
+    const googleBtn = document.getElementById('googleBtn');
+    const btnText = document.getElementById('btnText');
+    const loader = document.getElementById('loader');
+
+    googleBtn.addEventListener('click', () => {
+      btnText.textContent = "Verifying...";
+      loader.classList.remove('hidden');
+      setTimeout(() => {
+        window.location.href = "landing.html"; // Redirect to landing page
+      }, 2000); // 2 seconds fake verification
+    });
+  </script>
+
+</body>
+</html>

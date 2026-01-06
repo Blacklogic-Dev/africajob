@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AfricaCareer - News & Insights</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Global Styles for Consistency */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #33000a, #660016, #a0002f);
+}
+    /* Card Styling */
+    .news-card {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      height: 100%; /* Ensures cards in the grid are the same height */
+    }
+    .news-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    }
+    .news-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .card-content {
+      padding: 20px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    /* Read More Button Style (Consistent with Apply button) */
+    .read-more-btn {
+      background-color: #00ffff;
+      color: black;
+      font-weight: bold;
+      padding: 10px 15px;
+      text-align: center;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      margin-top: auto; /* Pushes the button to the bottom */
+    }
+    .read-more-btn:hover {
+      background-color: #00cccc;
+      color: white;
+    }
+
+    /* Modal Styling */
+    .modal {
+      display: none; /* Hidden by default */
+      position: fixed;
+      z-index: 100;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(5px);
+    }
+    .modal-content {
+      background: linear-gradient(180deg, #0072ff, #00c6ff); /* Inverse gradient for modal */
+      margin: 10% auto;
+      padding: 30px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 800px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    }
+    .close-btn {
+      color: white;
+      float: right;
+      font-size: 36px;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+    .close-btn:hover,
+    .close-btn:focus {
+      color: #00ffff;
+      text-decoration: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="p-5">
+
+  <header class="text-center mb-10">
+    <h1 class="text-4xl md:text-5xl font-extrabold mb-2">
+      <i class="fas fa-newspaper"></i> Latest News & Insights
+    </h1>
+    <p class="text-xl opacity-80">Stay informed about AfricaCareer and our partners' impact.</p>
+  </header>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="newsGrid">
+    
+    <div class="news-card">
+      <img src="jobs.jpg" alt="AfricaCareer Aims to Transform Lives" id="img-news-1">
+      <div class="card-content">
+        <h3 class="text-2xl font-bold mb-3">AfricaCareer Aims to Transform 100,000 Lives Through Construction Jobs</h3>
+        <p class="text-sm opacity-80 mb-4">...aim to change 100 000 lives by creating construction opportunities. Report by BlackLogic Mkholo.</p>
+        <button class="read-more-btn" data-modal-target="modal-1">Read More</button>
+      </div>
+    </div>
+
+    <div class="news-card">
+      <img src="vibez.jpg" alt="IT Vibez Empowers Youth" id="img-news-2">
+      <div class="card-content">
+        <h3 class="text-2xl font-bold mb-3">IT Vibez Empowers Youth with Affordable Tech Skills</h3>
+        <p class="text-sm opacity-80 mb-4">Empowering youth with tech skills: web app, ML, AI, and Cloud Engineering at affordable prices.</p>
+        <button class="read-more-btn" data-modal-target="modal-2">Read More</button>
+      </div>
+    </div>
+
+    <div class="news-card">
+      <img src="logictech.jpg" alt="BlackLogic Technologies Hiring" id="img-news-3">
+      <div class="card-content">
+        <h3 class="text-2xl font-bold mb-3">BlackLogic Technologies Aims to Hire 340 Youth in 2026</h3>
+        <p class="text-sm opacity-80 mb-4">Founder of BlackLogic Technologies, Lead Engineer Mr. Mathebula and Co-founder aim to hire 340...</p>
+        <button class="read-more-btn" data-modal-target="modal-3">Read More</button>
+      </div>
+    </div>
+
+    <div class="news-card">
+      <img src="life.jpg" alt="Mamzo Lifestyle Hiring" id="img-news-4">
+      <div class="card-content">
+        <h3 class="text-2xl font-bold mb-3">Mamzo Lifestyle Hires 20 Youth and People with Disability</h3>
+        <p class="text-sm opacity-80 mb-4">Mamzo Lifestyle's initiative has already hired 20 youth and people with disability, leading by example...</p>
+        <button class="read-more-btn" data-modal-target="modal-4">Read More</button>
+      </div>
+    </div>
+
+    <div class="news-card">
+      <img src="ecos.jpg" alt="Mkholo Ecosystem Hiring" id="img-news-5">
+      <div class="card-content">
+        <h3 class="text-2xl font-bold mb-3">Mkholo Ecosystem to Hire 5000 Engineers by 2030</h3>
+        <p class="text-sm opacity-80 mb-4">Mkholo Ecosystem's ambitious plan aims to hire 5000 engineers across construction, road, and mining sectors...</p>
+        <button class="read-more-btn" data-modal-target="modal-5">Read More</button>
+      </div>
+    </div>
+
+  </div> <div class="text-center mt-12">
+    <a href="index.html" class="text-white opacity-80 hover:opacity-100 transition-opacity text-lg p-3 rounded-lg border border-white border-opacity-30">
+      <i class="fas fa-arrow-left"></i> Back to Careers List
+    </a>
+  </div>
+
+  <div id="modal-1" class="modal">
+    <div class="modal-content">
+      <span class="close-btn">&times;</span>
+      <h2 class="text-3xl font-bold mb-4">AfricaCareer Aims to Transform 100,000 Lives Through Construction Jobs</h2>
+      <img src="jobs.jpg" alt="Article Image" class="rounded-lg mb-4 w-full h-auto max-h-60 object-cover">
+      <p class="mb-4">Source: BlackLogic Mkholo</p>
+      <p>AfricaCareer has announced a monumental goal: to directly impact and transform **100,000 lives** by facilitating career placements within the **construction and engineering** sectors across Africa. This initiative focuses on high-impact roles like Civil Engineer, Quantity Surveyor, and Artisan, aiming to address critical infrastructure skills gaps while providing stable employment.</p>
+      <p>The company believes that investing in construction talent is key to driving economic growth and national development. This ambitious target underscores their commitment to social impact and empowering the continent's youth.</p>
+    </div>
+  </div>
+
+  <div id="modal-2" class="modal">
+    <div class="modal-content">
+      <span class="close-btn">&times;</span>
+      <h2 class="text-3xl font-bold mb-4">IT Vibez Empowers Youth with Affordable Tech Skills</h2>
+      <img src="vibez.jpg" alt="Article Image" class="rounded-lg mb-4 w-full h-auto max-h-60 object-cover">
+      <p class="mb-4">**Focus: Digital Skills Development**</p>
+      <p>IT Vibez is making a significant stride in digital inclusion by offering cutting-edge technology training at **affordable prices**. Their curriculum covers highly sought-after skills including **Web Application Development, Machine Learning (ML), Artificial Intelligence (AI), and Cloud Engineering**. </p>
+      <p>The program is specifically designed to bridge the gap between youth unemployment and the high demand for tech talent, ensuring that quality digital education is accessible to everyone regardless of their economic background.</p>
+    </div>
+  </div>
+  
+  <div id="modal-3" class="modal">
+    <div class="modal-content">
+      <span class="close-btn">&times;</span>
+      <h2 class="text-3xl font-bold mb-4">BlackLogic Technologies Aims to Hire 340 Youth in 2026</h2>
+      <img src="logictech.jpg" alt="Article Image" class="rounded-lg mb-4 w-full h-auto max-h-60 object-cover">
+      <p class="mb-4">**Leadership: Mr. Mathebula, Lead Engineer & Co-founder**</p>
+      <p>BlackLogic Technologies has revealed a major expansion plan for the next year, setting a target to hire **340 young professionals in 2026**. Lead Engineer and Co-founder, **Mr. Mathebula**, stated that the drive will focus heavily on software developers, data scientists, and DevOps roles to support their growing portfolio of innovative projects.</p>
+      <p>The leadership team emphasizes that this recruitment push is part of their commitment to fostering local tech talent and building a strong, African-led technology enterprise.</p>
+    </div>
+  </div>
+  
+  <div id="modal-4" class="modal">
+    <div class="modal-content">
+      <span class="close-btn">&times;</span>
+      <h2 class="text-3xl font-bold mb-4">Mamzo Lifestyle Hires 20 Youth and People with Disability</h2>
+      <img src="life.jpg" alt="Article Image" class="rounded-lg mb-4 w-full h-auto max-h-60 object-cover">
+      <p class="mb-4">**Focus: Inclusivity & Job Creation**</p>
+      <p>Mamzo Lifestyle is celebrating a significant milestone, having successfully onboarded **20 young people and individuals with disabilities** into their workforce. This achievement highlights the company's dedication to inclusive hiring practices and creating opportunities for traditionally marginalized groups.</p>
+      <p>The company stressed the importance of diversity, noting that these new hires are already adding significant value and unique perspectives across their operations.</p>
+    </div>
+  </div>
+  
+  <div id="modal-5" class="modal">
+    <div class="modal-content">
+      <span class="close-btn">&times;</span>
+      <h2 class="text-3xl font-bold mb-4">Mkholo Ecosystem to Hire 5000 Engineers by 2030</h2>
+      <img src="ecos.jpg" alt="Article Image" class="rounded-lg mb-4 w-full h-auto max-h-60 object-cover">
+      <p class="mb-4">**Goal: Infrastructure Development**</p>
+      <p>The Mkholo Ecosystem has set one of the most ambitious hiring goals in the sector, planning to recruit **5,000 engineers by the year 2030**. This massive recruitment drive targets specialists in **construction, road infrastructure, and mining**.</p>
+      <p>The initiative is clearly linked to major projected infrastructure projects across the continent, positioning Mkholo as a key player in Africa's development trajectory and a major source of high-level engineering employment.</p>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const modalButtons = document.querySelectorAll('.read-more-btn');
+      const closeButtons = document.querySelectorAll('.close-btn');
+
+      // Function to open the modal
+      modalButtons.forEach(button => {
+        button.onclick = function() {
+          const modalId = this.getAttribute('data-modal-target');
+          const modal = document.getElementById(modalId);
+          if (modal) {
+            modal.style.display = 'block';
+          }
+        }
+      });
+
+      // Function to close the modal
+      closeButtons.forEach(button => {
+        button.onclick = function() {
+          const modal = this.closest('.modal');
+          if (modal) {
+            modal.style.display = 'none';
+          }
+        }
+      });
+
+      // Close the modal if the user clicks anywhere outside of the modal content
+      window.onclick = function(event) {
+        if (event.target.classList.contains('modal')) {
+          event.target.style.display = 'none';
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>
