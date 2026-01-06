@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AfricaCareer | Applications</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+.application-form {
+  background: #ffffff;
+  color: #000000;
+  max-width: 900px;
+  margin: auto;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  font-family: Arial, sans-serif;
+}
+
+.application-form fieldset {
+  border: 1px solid #000;
+  padding: 20px;
+  margin-bottom: 25px;
+  border-radius: 12px;
+}
+
+.application-form legend {
+  font-weight: bold;
+  padding: 0 10px;
+  font-size: 18px;
+}
+
+.application-form .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.application-form label {
+  font-size: 14px;
+  font-weight: bold;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.application-form input,
+.application-form select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #000;
+  background: #fff;
+  color: #000;
+  font-size: 14px;
+}
+
+.application-form input[readonly] {
+  background: #f0f0f0;
+  font-weight: bold;
+}
+
+.application-form button {
+  width: 100%;
+  background: #000;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  padding: 14px;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.application-form button:hover {
+  background: #333;
+}
+</style>
+<style>
+body{
+  font-family:Poppins,sans-serif;
+  background:linear-gradient(135deg,#33000a,#660016,#a0002f);
+  color: white;
+}
+.card{
+  background:rgba(255,255,255,.1);
+  padding:15px;
+  border-radius:15px;
+  transition:.3s;
+}
+.card:hover{transform:translateY(-5px)}
+.card img{
+  height:220px;width:100%;
+  object-fit:cover;border-radius:10px
+}
+.apply-btn{
+  background:cyan;color:black;
+  padding:10px;border-radius:10px;
+  font-weight:bold;margin-top:10px
+}
+input,select{color:black;font-weight:bold}
+</style>
+</head>
+
+<body class="p-5">
+
+<h1 class="text-3xl font-bold text-center mb-8">AfricaCareer Opportunities</h1>
+
+<!-- DOCUMENT NOTICE -->
+<div class="bg-white/10 p-6 rounded-2xl mb-6 space-y-6">
+
+  <!-- Title -->
+  <h3 class="font-bold text-2xl flex items-center gap-2">
+    📌 Important Notice Before Applying
+  </h3>
+  <p class="text-sm text-gray-300">
+    Please follow the steps below carefully to ensure your application is successful.
+  </p>
+
+  <!-- Steps Grid -->
+  <div class="grid md:grid-cols-2 gap-5">
+
+    <!-- STEP 1 -->
+    <div class="bg-black/30 p-4 rounded-xl border border-white/10">
+      <h4 class="font-bold text-lg mb-2">🟢 Step 1: Prepare Your Documents</h4>
+      <p>
+        Make sure your <strong>CV and all required documents</strong> are ready before applying.
+      </p>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="bg-black/30 p-4 rounded-xl border border-white/10">
+      <h4 class="font-bold text-lg mb-2">📧 Step 2: Send Documents via Email</h4>
+      <p>
+        Click the copy icon and send your CV & documents to the email below:
+      </p>
+
+      <div class="flex items-center gap-3 mt-3 bg-white/10 p-2 rounded-lg">
+        <span id="emailText" class="font-bold text-sm">
+          blacklogictechnologies@gmail.com
+        </span>
+        <i class="fas fa-copy cursor-pointer text-blue-400" onclick="copyEmail()" title="Copy Email"></i>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="bg-black/30 p-4 rounded-xl border border-white/10">
+      <h4 class="font-bold text-lg mb-2">📝 Step 3: Apply Online</h4>
+      <p>
+        Click <strong>Apply</strong> on the job title you qualify for, complete the online form,
+        and submit your application.
+      </p>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="bg-black/30 p-4 rounded-xl border border-white/10 flex items-center gap-3">
+      <i class="fab fa-email text-green-400 text-2xl"></i>
+      <div>
+        <h4 class="font-bold text-lg">📲 Step 4: Stay Notified</h4>
+        <p class="text-green-400 font-semibold">
+          Check your emails for updates and to get feedback.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+<!-- JOB LIST -->
+<div id="careerList" class="grid md:grid-cols-3 gap-6 mb-12"></div>
+
+<!-- APPLY SECTION -->
+<div id="applySection" class="hidden">
+
+
+<!-- APPLICATION FORM -->
+<form onsubmit="submitApplication(event)" class="application-form">
+
+  <!-- SECTION 1: PERSONAL INFORMATION -->
+  <fieldset>
+    <legend>👤 Personal Information</legend>
+
+    <div class="grid">
+
+      <div>
+        <label>Title</label>
+        <select required>
+          <option value="">Select</option>
+          <option>Mr</option>
+          <option>Mrs</option>
+          <option>Ms</option>
+        </select>
+      </div>
+
+      <div>
+        <label>First Names</label>
+        <input type="text" required placeholder="Enter first names">
+      </div>
+
+      <div>
+        <label>Surname</label>
+        <input type="text" required placeholder="Enter surname">
+      </div>
+
+      <div>
+        <label>ID Number</label>
+        <input type="text" required placeholder="13-digit ID number">
+      </div>
+
+      <div>
+        <label>Gender</label>
+        <select required>
+          <option value="">Select</option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+    </div>
+  </fieldset>
+
+  <!-- SECTION 2: CONTACT INFORMATION -->
+  <fieldset>
+    <legend>📞 Contact Information</legend>
+
+    <div class="grid">
+
+      <div>
+        <label>Email Address</label>
+        <input type="email" required placeholder="example@email.com">
+      </div>
+
+      <div>
+        <label>Cellphone Number (WhatsApp only)</label>
+        <input type="tel" required placeholder="+27 6X XXX XXXX">
+      </div>
+
+      <div>
+        <label>Alternative Number</label>
+        <input type="tel" placeholder="Optional">
+      </div>
+
+    </div>
+  </fieldset>
+
+  <!-- SECTION 3: JOB INFORMATION -->
+  <fieldset>
+    <legend>💼 Job Information</legend>
+
+    <div class="grid">
+
+      <div>
+        <label>Field</label>
+        <input id="field" readonly>
+      </div>
+
+      <div>
+        <label>Job Title</label>
+        <input id="job" readonly>
+      </div>
+
+    </div>
+  </fieldset>
+
+  <!-- SUBMIT -->
+  <button type="submit">🚀 Submit Application</button>
+
+</form>
+
+<!-- RECEIPT -->
+<div id="receiptSection" class="hidden bg-white text-black p-6 rounded-xl mt-10">
+<h2 class="text-2xl font-bold text-center mb-4">Application Receipt</h2>
+
+<p><b>Applicant ID:</b> <span id="r_id"></span></p>
+<p><b>Name & Surname:</b> <span id="r_name"></span></p>
+<p><b>Email:</b> <span id="r_email"></span></p>
+<p><b>Field:</b> <span id="r_field"></span></p>
+<p><b>Job Title:</b> <span id="r_job"></span></p>
+
+<div class="flex gap-4 mt-6">
+<button onclick="printReceipt()" class="bg-green-600 text-white px-4 py-2 rounded">Print</button>
+<button onclick="downloadPDF()" class="bg-blue-600 text-white px-4 py-2 rounded">Download PDF</button>
+</div>
+</div>
+<script>
+// Job list
+const jobs = [
+  {field:"Cleaning and Security", job:"General Worker", image:"service.jpg"},
+  {field:"Cleaning and Security", job:"Security Grade C", image:"gradec.jpg"},
+  {field:"Cleaning and Security", job:"Security Grade B", image:"gradeB.jpg"},
+  {field:"Cleaning and Security", job:"Security Grade C + Firearm Competence", image:"firearm.jpg"},
+  {field:"Logistics", job:"Truck Driver C10", image:"code.jpg"},
+  {field:"Logistics", job:"Truck Driver C14", image:"drive.jpg"},
+  {field:"Mining and Construction", job:"Bulldozer Operator", image:"dozer.jpg"},
+  {field:"Mining and Construction", job:"Excavator Operator", image:"dig.jpg"},
+  {field:"Industrial and Technology", job:"Artisan", image:"art.jpg"},
+  {field:"Industrial and Technology", job:"Boilermaker", image:"boil.jpg"},
+];
+
+// Populate job cards
+const list = document.getElementById("careerList");
+
+jobs.forEach(j => {
+  const d = document.createElement("div");
+  d.className = "card";
+  d.innerHTML = `
+    <img src="${j.image}" alt="${j.job}">
+    <h3 class="text-xl font-bold mt-2">${j.job}</h3>
+    <p>${j.field}</p>
+    <button class="apply-btn" onclick="openForm('${j.field}','${j.job}')">Apply</button>
+  `;
+  list.appendChild(d);
+});
+
+// Open application form and fill fields
+function openForm(field, job) {
+  document.getElementById("applySection").classList.remove("hidden");
+  document.getElementById("field").value = field;
+  document.getElementById("job").value = job;
+
+  // Generate random applicant ID
+  const applicantId = "2025/" + Math.floor(1000 + Math.random() * 9000);
+  
+  // If you want to store it somewhere hidden for receipt
+  const hiddenIdInput = document.getElementById("applicantId");
+  if(!hiddenIdInput){
+    const input = document.createElement("input");
+    input.type = "hidden";
+    input.id = "applicantId";
+    input.value = applicantId;
+    document.querySelector(".application-form").appendChild(input);
+  } else {
+    hiddenIdInput.value = applicantId;
+  }
+
+  window.scrollTo({top: document.body.scrollHeight, behavior: "smooth"});
+}
+
+// Copy email to clipboard
+function copyEmail() {
+  navigator.clipboard.writeText("blacklogictechnologies@gmail.com");
+  alert("Email copied to clipboard!");
+}
+
+// Submit application
+function submitApplication(e) {
+  e.preventDefault();
+
+  // Grab all necessary values from form
+  const id = document.getElementById("applicantId").value;
+  const firstNames = document.querySelector('input[placeholder="Enter first names"]').value;
+  const surname = document.querySelector('input[placeholder="Enter surname"]').value;
+  const name = firstNames + " " + surname;
+  const email = document.querySelector('input[type="email"]').value;
+  const idNumber = document.querySelector('input[placeholder="13-digit ID number"]').value;
+  const gender = document.querySelector('select[required]').value; // assumes first required select is gender
+  const field = document.getElementById("field").value;
+  const jobTitle = document.getElementById("job").value;
+
+  // Mailto link
+  const subject = `New Application - ${id}`;
+  const body = `
+Applicant ID: ${id}
+Name: ${name}
+Email: ${email}
+ID Number: ${idNumber}
+Gender: ${gender}
+Field: ${field}
+Job: ${jobTitle}
+`;
+
+  window.location.href = `mailto:blacklogictechnologies@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+  // WhatsApp notification
+  window.open(`https://wa.me/27606614909?text=${encodeURIComponent("New Application received, please review immediately")}`);
+
+  // Fill receipt section
+  document.getElementById("r_id").innerText = id;
+  document.getElementById("r_name").innerText = name;
+  document.getElementById("r_email").innerText = email;
+  document.getElementById("r_field").innerText = field;
+  document.getElementById("r_job").innerText = jobTitle;
+
+  // Show receipt
+  document.getElementById("receiptSection").classList.remove("hidden");
+}
+
+// Print receipt
+function printReceipt() {
+  window.print();
+}
+
+// Download PDF using jsPDF
+function downloadPDF() {
+  const { jsPDF } = window.jspdf;
+  const pdf = new jsPDF();
+
+  pdf.setFontSize(16);
+  pdf.text("AfricaCareer Application Receipt", 20, 20);
+  pdf.setFontSize(12);
+  pdf.text(`Applicant ID: ${document.getElementById("r_id").innerText}`, 20, 40);
+  pdf.text(`Name: ${document.getElementById("r_name").innerText}`, 20, 50);
+  pdf.text(`Email: ${document.getElementById("r_email").innerText}`, 20, 60);
+  pdf.text(`Field: ${document.getElementById("r_field").innerText}`, 20, 70);
+  pdf.text(`Job: ${document.getElementById("r_job").innerText}`, 20, 80);
+
+  pdf.save(`AfricaCareer_Receipt_${document.getElementById("r_id").innerText}.pdf`);
+}
+</script>
+</body>
+</html>

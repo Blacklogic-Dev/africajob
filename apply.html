@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AfricaCareer - Apply</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+ body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #33000a, #660016, #a0002f);
+}
+    .form-container {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 30px;
+      border-radius: 20px;
+      max-width: 800px;
+      margin: 40px auto;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 12px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background-color: rgba(255, 255, 255, 0.95);
+      color: black;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+        border-color: #00ffff;
+        box-shadow: 0 0 0 3px rgba(0, 255, 255, 0.4);
+    }
+    .submit-btn {
+      background-color: #00ffff;
+      color: black;
+      font-weight: bold;
+      padding: 15px;
+      text-align: center;
+      border-radius: 10px;
+    }
+    .submit-btn:hover {
+      background-color: #00cccc;
+      color: white;
+      transform: scale(1.02);
+    }
+    .note-box {
+      margin-top: 20px;
+      background-color: rgba(0,255,255,0.2);
+      color: black;
+      padding: 15px;
+      border-radius: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body class="p-5">
+
+  <div class="form-container">
+    <h2 class="text-3xl font-extrabold mb-6 text-center">🌍 AfricaCareer Application Form</h2>
+    
+    <form id="applyForm">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <div>
+          <label for="name" class="block font-semibold mb-1"><i class="fas fa-user"></i> Name</label>
+          <input type="text" id="name" class="form-input" placeholder="Your Name" required>
+        </div>
+        <div>
+          <label for="surname" class="block font-semibold mb-1"><i class="fas fa-user"></i> Surname</label>
+          <input type="text" id="surname" class="form-input" placeholder="Your Surname" required>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <div>
+          <label for="email" class="block font-semibold mb-1"><i class="fas fa-envelope"></i> Email</label>
+          <input type="email" id="email" class="form-input" placeholder="youremail@example.com" required>
+        </div>
+        <div>
+          <label for="career_code" class="block font-semibold mb-1"><i class="fas fa-briefcase"></i> Select Career</label>
+          <select id="career_code" class="form-select" required>
+            <option value="" disabled selected>Select a Career</option>
+            <option value="Civil Engineer">Civil Engineer</option>
+            <option value="Architect">Architect</option>
+            <option value="Backend Developer">Backend Developer</option>
+            <option value="AI Engineer">AI Engineer</option>
+            <option value="Chef">Chef</option>
+            <option value="Hotel Manager">Hotel Manager</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mb-6">
+        <label for="experience" class="block font-semibold mb-1"><i class="fas fa-clock"></i> Years of Experience</label>
+        <input type="number" id="experience" class="form-input" placeholder="e.g. 2" min="0" max="50" required>
+      </div>
+
+      <div class="mb-6">
+        <label for="covering_letter" class="block font-semibold mb-1"><i class="fas fa-file-alt"></i> Covering Letter</label>
+        <textarea id="covering_letter" class="form-textarea" rows="4" placeholder="Write why you are a good fit..."></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn w-full mt-4">
+        <i class="fas fa-paper-plane"></i> Submit via WhatsApp
+      </button>
+
+      <!-- Notebook Note -->
+      <div class="note-box">
+        📝 Please remember to also submit your **CV, Covering Letter file, and Portfolio** after submitting this form via WhatsApp.
+      </div>
+    </form>
+
+    <div class="text-center mt-6">
+      <a href="index.html" class="text-white opacity-80 hover:opacity-100 transition-opacity">
+        <i class="fas fa-arrow-left"></i> Back to Careers List
+      </a>
+    </div>
+
+  </div>
+
+  <script>
+    const form = document.getElementById('applyForm');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault(); // prevent default submission
+
+      const name = document.getElementById('name').value;
+      const surname = document.getElementById('surname').value;
+      const email = document.getElementById('email').value;
+      const career = document.getElementById('career_code').value;
+      const experience = document.getElementById('experience').value;
+      const letter = document.getElementById('covering_letter').value;
+
+      let message = `🌍 AfricaCareer Application\n\n`;
+      message += `Name: ${name}\n`;
+      message += `Surname: ${surname}\n`;
+      message += `Email: ${email}\n`;
+      message += `Career: ${career}\n`;
+      message += `Years of Experience: ${experience}\n`;
+      message += `Cover Letter: ${letter}`;
+
+      const encodedMessage = encodeURIComponent(message);
+      const whatsappNumber = "27606614909";
+      const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+      window.open(whatsappURL, '_blank');
+    });
+  </script>
+
+</body>
+</html>
